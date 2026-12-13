@@ -149,8 +149,9 @@ export default function CommandPalette({
         );
       } else if (e.key === "Enter" && filtered[safeIndex]) {
         e.preventDefault();
-        filtered[safeIndex].run();
+        const action = filtered[safeIndex].run;
         onClose();
+        setTimeout(action, 30);
       }
     };
 
@@ -162,7 +163,7 @@ export default function CommandPalette({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#141B2D]/75 px-4 pt-20 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center overscroll-none bg-[#141B2D]/75 px-4 pt-20 backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -195,7 +196,7 @@ export default function CommandPalette({
           </button>
         </div>
 
-        <div className="max-h-80 overflow-y-auto p-2">
+        <div className="max-h-80 overflow-y-auto overscroll-contain p-2">
           {filtered.length === 0 ? (
             <div className="py-8 text-center text-xs text-[#F4F1EA]/55">
               No matching commands found.
@@ -209,8 +210,8 @@ export default function CommandPalette({
                   type="button"
                   onMouseEnter={() => setSelectedIndex(idx)}
                   onClick={() => {
-                    item.run();
                     onClose();
+                    setTimeout(item.run, 30);
                   }}
                   className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-xs transition ${
                     active

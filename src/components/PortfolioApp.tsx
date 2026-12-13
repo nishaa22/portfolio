@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { ArrowUp, CheckCircle2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import ExperienceSection from "@/components/ExperienceSection";
@@ -18,6 +18,56 @@ export default function PortfolioApp() {
   const [commandOpen, setCommandOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  const anyModalOpen = Boolean(activeProjectId || resumeOpen || commandOpen);
+
+  useEffect(() => {
+    if (!anyModalOpen) return;
+
+    const scrollY = window.scrollY;
+    const html = document.documentElement;
+    const body = document.body;
+
+    const prevHtmlOverflow = html.style.overflow;
+    const prevHtmlOverscroll = html.style.overscrollBehavior;
+    const prevBodyOverflow = body.style.overflow;
+    const prevBodyPosition = body.style.position;
+    const prevBodyTop = body.style.top;
+    const prevBodyLeft = body.style.left;
+    const prevBodyRight = body.style.right;
+    const prevBodyWidth = body.style.width;
+
+    html.style.overflow = "hidden";
+    html.style.overscrollBehavior = "none";
+    body.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+
+    return () => {
+      html.style.overflow = prevHtmlOverflow;
+      html.style.overscrollBehavior = prevHtmlOverscroll;
+      body.style.overflow = prevBodyOverflow;
+      body.style.position = prevBodyPosition;
+      body.style.top = prevBodyTop;
+      body.style.left = prevBodyLeft;
+      body.style.right = prevBodyRight;
+      body.style.width = prevBodyWidth;
+      window.scrollTo({ top: scrollY, behavior: "instant" });
+    };
+  }, [anyModalOpen]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowBackToTop(window.scrollY > 450);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const notify = useCallback((message: string) => {
     setToast(message);
@@ -109,12 +159,24 @@ export default function PortfolioApp() {
 
       <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
 
+      {/* Back to Top Floating Button */}
+      {showBackToTop && !resumeOpen && !commandOpen && !activeProjectId && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Scroll back to top"
+          className="no-print animate-fade-slide fixed bottom-5 left-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-[#FF5A4E]/40 bg-[#141B2D] text-[#F4F1EA] shadow-lg transition hover:bg-[#FF5A4E] active:scale-95 sm:left-auto sm:right-6"
+        >
+          <ArrowUp className="h-4 w-4" />
+        </button>
+      )}
+
       {/* Toast Feedback Banner */}
       {toast && (
         <div
           role="status"
           aria-live="polite"
-          className="no-print animate-fade-slide fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-xl border border-[#FF5A4E]/40 bg-[#141B2D] px-4 py-3 text-xs font-semibold text-[#F4F1EA] shadow-2xl"
+          className="no-print animate-fade-slide fixed bottom-5 left-4 right-4 z-50 flex items-center gap-2.5 rounded-xl border border-[#FF5A4E]/40 bg-[#141B2D] px-4 py-3 text-xs font-semibold text-[#F4F1EA] shadow-2xl sm:left-auto sm:right-5 sm:max-w-sm"
         >
           <CheckCircle2 className="h-4 w-4 shrink-0 text-[#FF5A4E]" />
           <span>{toast}</span>

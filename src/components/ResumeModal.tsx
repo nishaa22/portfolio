@@ -20,14 +20,14 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
 
   return (
     <div
-      className="cv-print-overlay fixed inset-0 z-50 flex items-center justify-center bg-[#141B2D]/80 p-4 backdrop-blur-sm"
+      className="cv-print-overlay fixed inset-0 z-50 flex items-end justify-center overscroll-none bg-[#141B2D]/80 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="CV Preview"
     >
       <div
-        className="cv-print-sheet animate-fade-slide relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-[#141B2D]/20 bg-[#F4F1EA] p-6 text-[#141B2D] shadow-2xl sm:p-10"
+        className="cv-print-sheet animate-sheet-up relative max-h-[92vh] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-t-3xl border border-[#141B2D]/20 bg-[#F4F1EA] p-4 text-[#141B2D] shadow-2xl sm:max-h-[90vh] sm:rounded-2xl sm:p-10"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Action Bar */}

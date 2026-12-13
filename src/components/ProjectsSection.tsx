@@ -9,6 +9,7 @@ import {
   Server,
   X,
 } from "lucide-react";
+import ScrollReveal from "@/components/ScrollReveal";
 import { PROJECTS, ProjectItem } from "@/data/portfolio";
 
 interface ProjectsSectionProps {
@@ -63,9 +64,9 @@ export default function ProjectsSection({
       id="projects"
       className="border-b border-[var(--border-subtle)] py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <ScrollReveal className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Header & Category Filters */}
-        <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-5 sm:mb-10 lg:flex-row lg:items-end lg:gap-6">
           <div>
             <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-[#FF5A4E]">
               02 / Selected Systems & Live Products
@@ -74,11 +75,11 @@ export default function ProjectsSection({
               Featured Projects
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-[var(--text-muted)] sm:text-base">
-              Click any project card to open its interactive portal & architecture breakdown.
+              Tap any project card to open its interactive portal & architecture breakdown.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             {CATEGORIES.map((category) => {
               const isSelected = selectedCategory === category;
               return (
@@ -86,7 +87,7 @@ export default function ProjectsSection({
                   key={category}
                   type="button"
                   onClick={() => setSelectedCategory(category)}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                  className={`shrink-0 rounded-xl px-3.5 py-2.5 text-xs font-semibold transition active:scale-95 ${
                     isSelected
                       ? "bg-[#141B2D] text-[#F4F1EA] ring-2 ring-[#FF5A4E]"
                       : "border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:border-[#FF5A4E] hover:text-[var(--text-primary)]"
@@ -241,21 +242,23 @@ export default function ProjectsSection({
             })}
           </div>
         )}
-      </div>
+      </ScrollReveal>
 
-      {/* Interactive Architecture Case-Study Modal */}
+      {/* Interactive Architecture Case-Study Modal (Bottom sheet on mobile, centered on desktop) */}
       {activeProject && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#141B2D]/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-end justify-center overscroll-none bg-[#141B2D]/80 p-0 backdrop-blur-sm sm:items-center sm:p-4"
           onClick={() => onOpenProject(null)}
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
         >
           <div
-            className="animate-fade-slide relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#F4F1EA]/15 bg-[#141B2D] p-6 text-[#F4F1EA] shadow-2xl sm:p-8"
+            className="animate-sheet-up relative max-h-[90vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-t-3xl border border-[#F4F1EA]/15 bg-[#141B2D] p-5 text-[#F4F1EA] shadow-2xl sm:rounded-2xl sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
+            {/* Mobile bottom-sheet visual handle */}
+            <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-[#F4F1EA]/25 sm:hidden" />
             {/* Modal Header */}
             <div className="flex items-start justify-between gap-4 border-b border-[#F4F1EA]/12 pb-5">
               <div>

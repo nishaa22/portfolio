@@ -10,6 +10,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
+import ScrollReveal from "@/components/ScrollReveal";
 import {
   EDUCATION,
   EXPERIENCES,
@@ -70,9 +71,9 @@ export default function SkillsAndEducationSection({
       id="skills"
       className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]/50 py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <ScrollReveal className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Header */}
-        <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-5 sm:mb-10 lg:flex-row lg:items-end lg:gap-6">
           <div>
             <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-[#FF5A4E]">
               03 / Technical Arsenal & Credentials
@@ -81,7 +82,7 @@ export default function SkillsAndEducationSection({
               Skills Matrix
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-[var(--text-muted)] sm:text-base">
-              Click any technology chip to trace where it was shipped across Nisha&apos;s roles and production projects.
+              Tap any technology chip to trace where it was shipped across Nisha&apos;s roles and production projects.
             </p>
           </div>
 
@@ -93,7 +94,7 @@ export default function SkillsAndEducationSection({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search skill (e.g. FastAPI, Zod)..."
-              className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] py-2.5 pl-10 pr-9 text-xs font-medium outline-none transition focus:border-[#FF5A4E]"
+              className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] py-2.5 pl-10 pr-9 text-base font-medium outline-none transition focus:border-[#FF5A4E] sm:text-xs"
             />
             {searchQuery && (
               <button
@@ -109,11 +110,11 @@ export default function SkillsAndEducationSection({
         </div>
 
         {/* Category Filter Tabs */}
-        <div className="mb-7 flex flex-wrap gap-2">
+        <div className="no-scrollbar -mx-1 mb-7 flex gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
           <button
             type="button"
             onClick={() => setActiveCategory("all")}
-            className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+            className={`shrink-0 rounded-xl px-3.5 py-2.5 text-xs font-semibold transition active:scale-95 ${
               activeCategory === "all"
                 ? "bg-[#141B2D] text-[#F4F1EA] ring-2 ring-[#FF5A4E]"
                 : "border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:border-[#FF5A4E]"
@@ -126,7 +127,7 @@ export default function SkillsAndEducationSection({
               key={cat.id}
               type="button"
               onClick={() => setActiveCategory(cat.id)}
-              className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+              className={`shrink-0 rounded-xl px-3.5 py-2.5 text-xs font-semibold transition active:scale-95 ${
                 activeCategory === cat.id
                   ? "bg-[#141B2D] text-[#F4F1EA] ring-2 ring-[#FF5A4E]"
                   : "border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:border-[#FF5A4E]"
@@ -305,7 +306,7 @@ export default function SkillsAndEducationSection({
             ))}
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

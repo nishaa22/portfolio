@@ -10,6 +10,7 @@ import {
   Send,
 } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
+import ScrollReveal from "@/components/ScrollReveal";
 import { PROFILE } from "@/data/portfolio";
 
 interface ContactSectionProps {
@@ -62,7 +63,7 @@ export default function ContactSection({ onNotify }: ContactSectionProps) {
       id="contact"
       className="bg-[#141B2D] bg-architect-grid-contrast py-16 text-[#F4F1EA] sm:py-20"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <ScrollReveal className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Direct Channels */}
           <div className="lg:col-span-5">
@@ -87,14 +88,14 @@ export default function ContactSection({ onNotify }: ContactSectionProps) {
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FF5A4E]/15 text-[#FF5A4E]">
                     <Mail className="h-4 w-4" />
                   </span>
-                  <div>
-                    <div className="text-[11px] font-medium uppercase tracking-wider text-[#F4F1EA]/55">
-                      Email
+                    <div className="min-w-0">
+                      <div className="text-[11px] font-medium uppercase tracking-wider text-[#F4F1EA]/55">
+                        Email
+                      </div>
+                      <div className="break-all font-[family-name:var(--font-mono)] text-xs font-medium text-[#F4F1EA] sm:text-sm">
+                        {PROFILE.email}
+                      </div>
                     </div>
-                    <div className="font-[family-name:var(--font-mono)] text-sm font-medium text-[#F4F1EA]">
-                      {PROFILE.email}
-                    </div>
-                  </div>
                 </a>
                 <button
                   type="button"
@@ -223,7 +224,7 @@ export default function ContactSection({ onNotify }: ContactSectionProps) {
                         setSubmitted(false);
                       }}
                       placeholder="Alex Verma"
-                      className="w-full rounded-xl border border-[#F4F1EA]/15 bg-[#141B2D] px-3.5 py-2.5 text-sm text-[#F4F1EA] placeholder:text-[#F4F1EA]/35 outline-none transition focus:border-[#FF5A4E]"
+                      className="w-full rounded-xl border border-[#F4F1EA]/15 bg-[#141B2D] px-3.5 py-2.5 text-base text-[#F4F1EA] placeholder:text-[#F4F1EA]/35 outline-none transition focus:border-[#FF5A4E] sm:text-sm"
                     />
                   </div>
                   <div>
@@ -242,7 +243,7 @@ export default function ContactSection({ onNotify }: ContactSectionProps) {
                         setSubmitted(false);
                       }}
                       placeholder="alex@company.com"
-                      className="w-full rounded-xl border border-[#F4F1EA]/15 bg-[#141B2D] px-3.5 py-2.5 text-sm text-[#F4F1EA] placeholder:text-[#F4F1EA]/35 outline-none transition focus:border-[#FF5A4E]"
+                      className="w-full rounded-xl border border-[#F4F1EA]/15 bg-[#141B2D] px-3.5 py-2.5 text-base text-[#F4F1EA] placeholder:text-[#F4F1EA]/35 outline-none transition focus:border-[#FF5A4E] sm:text-sm"
                     />
                   </div>
                 </div>
@@ -263,7 +264,7 @@ export default function ContactSection({ onNotify }: ContactSectionProps) {
                       setSubmitted(false);
                     }}
                     placeholder="Share role details, timeline, or project goals..."
-                    className="w-full rounded-xl border border-[#F4F1EA]/15 bg-[#141B2D] px-3.5 py-2.5 text-sm text-[#F4F1EA] placeholder:text-[#F4F1EA]/35 outline-none transition focus:border-[#FF5A4E]"
+                    className="w-full rounded-xl border border-[#F4F1EA]/15 bg-[#141B2D] px-3.5 py-2.5 text-base text-[#F4F1EA] placeholder:text-[#F4F1EA]/35 outline-none transition focus:border-[#FF5A4E] sm:text-sm"
                   />
                 </div>
 
@@ -292,7 +293,7 @@ export default function ContactSection({ onNotify }: ContactSectionProps) {
         </div>
 
         {/* Footer Strip */}
-        <footer className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-[#F4F1EA]/12 pt-8 text-xs text-[#F4F1EA]/60">
+        <footer className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-[#F4F1EA]/12 pt-8 text-center text-xs text-[#F4F1EA]/60 sm:mt-16 sm:flex-row sm:text-left">
           <div>
             © 2026 {PROFILE.name} · Built with Next.js, TypeScript & Tailwind CSS
           </div>
@@ -300,7 +301,7 @@ export default function ContactSection({ onNotify }: ContactSectionProps) {
             {PROFILE.location}
           </div>
         </footer>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

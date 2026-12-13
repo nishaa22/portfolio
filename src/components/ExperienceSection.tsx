@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Briefcase, Calendar, CheckCircle2, Layers } from "lucide-react";
+import ScrollReveal from "@/components/ScrollReveal";
 import { EXPERIENCES } from "@/data/portfolio";
 
 interface ExperienceSectionProps {
@@ -29,9 +30,9 @@ export default function ExperienceSection({
       id="experience"
       className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]/50 py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <ScrollReveal className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Header */}
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
           <div>
             <p className="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-[#FF5A4E]">
               01 / Career Trajectory
@@ -108,9 +109,9 @@ export default function ExperienceSection({
             ))}
           </div>
         ) : (
-          <div className="grid gap-6 lg:grid-cols-12">
-            {/* Left Company Selector Rail */}
-            <div className="flex flex-col gap-3 lg:col-span-5" role="tablist" aria-label="Work history">
+          <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
+            {/* Left Company Selector Rail — 2x2 grid on mobile, vertical rail on desktop */}
+            <div className="grid grid-cols-2 gap-2.5 lg:col-span-5 lg:flex lg:flex-col lg:gap-3" role="tablist" aria-label="Work history">
               {EXPERIENCES.map((exp, index) => {
                 const isActive = exp.id === activeId;
                 return (
@@ -120,22 +121,22 @@ export default function ExperienceSection({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveId(exp.id)}
-                    className={`group relative flex w-full flex-col rounded-2xl border p-4 text-left transition-all ${
+                    className={`group relative flex w-full flex-col rounded-2xl border p-3 text-left transition-all active:scale-[0.98] sm:p-4 ${
                       isActive
                         ? "border-[#FF5A4E] bg-[#141B2D] text-[#F4F1EA] shadow-lg"
                         : "border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[#FF5A4E]/50"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
                       <span
-                        className={`font-[family-name:var(--font-mono)] text-[11px] font-semibold uppercase tracking-wider ${
+                        className={`font-[family-name:var(--font-mono)] text-[10px] font-semibold uppercase tracking-wider sm:text-[11px] ${
                           isActive ? "text-[#FF5A4E]" : "text-[var(--text-subtle)]"
                         }`}
                       >
                         0{index + 1} · {exp.type}
                       </span>
                       <span
-                        className={`rounded-full px-2.5 py-0.5 font-[family-name:var(--font-mono)] text-[11px] ${
+                        className={`rounded-full px-2 py-0.5 font-[family-name:var(--font-mono)] text-[10px] sm:px-2.5 sm:text-[11px] ${
                           isActive
                             ? "bg-[#FF5A4E]/20 text-[#FF5A4E]"
                             : "bg-[var(--bg-secondary)] text-[var(--text-muted)]"
@@ -145,18 +146,18 @@ export default function ExperienceSection({
                       </span>
                     </div>
 
-                    <div className="mt-1.5 font-[family-name:var(--font-space)] text-lg font-bold">
+                    <div className="mt-1.5 font-[family-name:var(--font-space)] text-sm font-bold leading-tight sm:text-lg">
                       {exp.company}
                     </div>
                     <div
-                      className={`text-sm font-medium ${
+                      className={`mt-0.5 text-xs font-medium sm:text-sm ${
                         isActive ? "text-[#F4F1EA]/80" : "text-[var(--text-muted)]"
                       }`}
                     >
                       {exp.role}
                     </div>
                     <div
-                      className={`mt-2 flex items-center gap-1.5 font-[family-name:var(--font-mono)] text-xs ${
+                      className={`mt-2 hidden items-center gap-1.5 font-[family-name:var(--font-mono)] text-xs sm:flex ${
                         isActive ? "text-[#F4F1EA]/65" : "text-[var(--text-subtle)]"
                       }`}
                     >
@@ -172,40 +173,40 @@ export default function ExperienceSection({
             <div className="lg:col-span-7">
               <div
                 key={activeExperience.id}
-                className="animate-fade-slide flex h-full flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-sm sm:p-8"
+                className="animate-fade-slide flex h-full flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-sm sm:p-8"
               >
                 <div>
-                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-5">
+                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-4 sm:pb-5">
                     <div>
                       <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#FF5A4E]">
                         <Briefcase className="h-3.5 w-3.5" />
                         {activeExperience.company}
                       </div>
-                      <h3 className="mt-1.5 font-[family-name:var(--font-space)] text-2xl font-bold sm:text-3xl">
+                      <h3 className="mt-1.5 font-[family-name:var(--font-space)] text-xl font-bold sm:text-3xl">
                         {activeExperience.role}
                       </h3>
                     </div>
 
-                    <span className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-1.5 font-[family-name:var(--font-mono)] text-xs font-medium">
+                    <span className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-1.5 font-[family-name:var(--font-mono)] text-[11px] font-medium sm:text-xs">
                       {activeExperience.period}
                     </span>
                   </div>
 
-                  <p className="mt-5 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+                  <p className="mt-4 text-sm leading-relaxed text-[var(--text-muted)] sm:mt-5 sm:text-base">
                     {activeExperience.summary}
                   </p>
 
                   {/* 3 Role Metrics */}
-                  <div className="mt-6 grid grid-cols-3 gap-3">
+                  <div className="mt-5 grid grid-cols-3 gap-2 sm:mt-6 sm:gap-3">
                     {activeExperience.metrics.map((metric) => (
                       <div
                         key={metric.label}
-                        className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3.5"
+                        className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-2.5 sm:p-3.5"
                       >
-                        <div className="font-[family-name:var(--font-space)] text-lg font-bold text-[#FF5A4E] sm:text-xl">
+                        <div className="font-[family-name:var(--font-space)] text-sm font-bold text-[#FF5A4E] sm:text-xl">
                           {metric.value}
                         </div>
-                        <div className="mt-0.5 text-[11px] font-medium text-[var(--text-muted)] sm:text-xs">
+                        <div className="mt-0.5 text-[10px] font-medium text-[var(--text-muted)] sm:text-xs">
                           {metric.label}
                         </div>
                       </div>
@@ -254,7 +255,7 @@ export default function ExperienceSection({
             </div>
           </div>
         )}
-      </div>
+      </ScrollReveal>
     </section>
   );
 }
