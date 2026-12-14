@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ExternalLink, Printer, X } from "lucide-react";
+import { Download, ExternalLink, X } from "lucide-react";
 import {
   EDUCATION,
   EXPERIENCES,
@@ -36,14 +36,14 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
             Interactive CV Sheet
           </span>
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => window.print()}
+            <a
+              href="/Nisha_Rani_Resume.pdf"
+              download="Nisha Rani Resume.pdf"
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#141B2D] px-3.5 py-2 text-xs font-semibold text-[#F4F1EA] transition hover:bg-[#FF5A4E]"
             >
-              <Printer className="h-3.5 w-3.5" />
-              Print / Save PDF
-            </button>
+              <Download className="h-3.5 w-3.5" />
+              Download CV
+            </a>
             <button
               type="button"
               onClick={onClose}

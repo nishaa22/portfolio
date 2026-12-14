@@ -69,7 +69,7 @@ export default function CommandPalette({
         id: "act-cv",
         group: "Quick Actions",
         label: "Open Interactive CV Preview",
-        hint: "Printable",
+        hint: "Download PDF",
         icon: "action",
         run: onOpenResume,
       },
