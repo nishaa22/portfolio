@@ -2,8 +2,11 @@
 
 import React, { useState } from "react";
 import {
+  AlertCircle,
   Check,
+  CheckCircle2,
   Copy,
+  Loader2,
   Mail,
   MapPin,
   Phone,
@@ -18,9 +21,9 @@ interface ContactSectionProps {
 }
 
 const INQUIRY_TYPES = [
-  "Full-Time MERN / Next.js Role",
-  "Freelance Frontend Project",
-  "UI Architecture / API Integration",
+  "Full Stack MERN Developer",
+  "Python Gen AI Developer",
+  "Freelance Project",
 ] as const;
 
 export default function ContactSection({ onNotify }: ContactSectionProps) {
@@ -28,8 +31,11 @@ export default function ContactSection({ onNotify }: ContactSectionProps) {
   const [inquiryType, setInquiryType] = useState<string>(INQUIRY_TYPES[0]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sentSuccess, setSentSuccess] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const copyValue = async (text: string, field: string, label: string) => {
     try {
@@ -42,20 +48,60 @@ export default function ContactSection({ onNotify }: ContactSectionProps) {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg(null);
+    setSentSuccess(false);
+
     if (!name.trim() || !email.trim() || !message.trim()) {
-      onNotify("Please fill in your name, email, and message.");
+      const msg = "Please fill in your name, email, and message.";
+      setErrorMsg(msg);
+      onNotify(msg);
       return;
     }
-    setSubmitted(true);
-    onNotify("Inquiry drafted! You can also launch your email client directly.");
+
+    setSending(true);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          inquiryType,
+          message: message.trim(),
+        }),
+      });
+
+      const data = (await response.json()) as { ok?: boolean; message?: string; error?: string };
+
+      if (!response.ok) {
+        const msg = data.error || "Unable to send email right now.";
+        setErrorMsg(msg);
+        onNotify(msg);
+        return;
+      }
+
+      setSentSuccess(true);
+      setName("");
+      setEmail("");
+      setPhone("");
+      setMessage("");
+      onNotify(data.message || "Email sent successfully!");
+    } catch {
+      const msg = "Network error while sending message. Please try again.";
+      setErrorMsg(msg);
+      onNotify(msg);
+    } finally {
+      setSending(false);
+    }
   };
 
   const mailtoHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
     `[${inquiryType}] Portfolio Inquiry from ${name || "Visitor"}`
   )}&body=${encodeURIComponent(
-    `Hi Nisha,\n\n${message}\n\nBest regards,\n${name}\n${email}`
+    `Hi Nisha,\n\n${message}\n\nBest regards,\n${name}\n${email}${phone ? `\nPhone: ${phone}` : ""}`
   )}`;
 
   return (
@@ -88,14 +134,14 @@ export default function ContactSection({ onNotify }: ContactSectionProps) {
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FF5A4E]/15 text-[#FF5A4E]">
                     <Mail className="h-4 w-4" />
                   </span>
-                    <div className="min-w-0">
-                      <div className="text-[11px] font-medium uppercase tracking-wider text-[#F4F1EA]/55">
-                        Email
-                      </div>
-                      <div className="break-all font-[family-name:var(--font-mono)] text-xs font-medium text-[#F4F1EA] sm:text-sm">
-                        {PROFILE.email}
-                      </div>
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-medium uppercase tracking-wider text-[#F4F1EA]/55">
+                      Email
                     </div>
+                    <div className="break-all font-[family-name:var(--font-mono)] text-xs font-medium text-[#F4F1EA] sm:text-sm">
+                      {PROFILE.email}
+                    </div>
+                  </div>
                 </a>
                 <button
                   type="button"
@@ -176,10 +222,10 @@ export default function ContactSection({ onNotify }: ContactSectionProps) {
           <div className="lg:col-span-7">
             <div className="rounded-2xl border border-[#F4F1EA]/12 bg-[#1C253D] p-6 sm:p-8">
               <h3 className="font-[family-name:var(--font-space)] text-xl font-bold">
-                Interactive Inquiry Composer
+                Send a Direct Message
               </h3>
               <p className="mt-1 text-xs text-[#F4F1EA]/70 sm:text-sm">
-                Pick a topic and compose a tailored message ready to send via email.
+                Pick a topic and send your message straight to Nisha&apos;s inbox.
               </p>
 
               {/* Topic Pills */}
@@ -192,13 +238,13 @@ export default function ContactSection({ onNotify }: ContactSectionProps) {
                       type="button"
                       onClick={() => {
                         setInquiryType(type);
-                        setSubmitted(false);
+                        setSentSuccess(false);
+                        setErrorMsg(null);
                       }}
-                      className={`rounded-xl px-3 py-2 text-xs font-semibold transition ${
-                        selected
-                          ? "bg-[#FF5A4E] text-[#F4F1EA]"
-                          : "border border-[#F4F1EA]/15 bg-[#141B2D] text-[#F4F1EA]/75 hover:border-[#FF5A4E]/60"
-                      }`}
+                      className={`rounded-xl px-3 py-2 text-xs font-semibold transition ${selected
+                        ? "bg-[#FF5A4E] text-[#F4F1EA]"
+                        : "border border-[#F4F1EA]/15 bg-[#141B2D] text-[#F4F1EA]/75 hover:border-[#FF5A4E]/60"
+                        }`}
                     >
                       {type}
                     </button>
@@ -221,7 +267,8 @@ export default function ContactSection({ onNotify }: ContactSectionProps) {
                       value={name}
                       onChange={(e) => {
                         setName(e.target.value);
-                        setSubmitted(false);
+                        setSentSuccess(false);
+                        setErrorMsg(null);
                       }}
                       placeholder="Alex Verma"
                       className="w-full rounded-xl border border-[#F4F1EA]/15 bg-[#141B2D] px-3.5 py-2.5 text-base text-[#F4F1EA] placeholder:text-[#F4F1EA]/35 outline-none transition focus:border-[#FF5A4E] sm:text-sm"
@@ -240,12 +287,34 @@ export default function ContactSection({ onNotify }: ContactSectionProps) {
                       value={email}
                       onChange={(e) => {
                         setEmail(e.target.value);
-                        setSubmitted(false);
+                        setSentSuccess(false);
+                        setErrorMsg(null);
                       }}
                       placeholder="alex@company.com"
                       className="w-full rounded-xl border border-[#F4F1EA]/15 bg-[#141B2D] px-3.5 py-2.5 text-base text-[#F4F1EA] placeholder:text-[#F4F1EA]/35 outline-none transition focus:border-[#FF5A4E] sm:text-sm"
                     />
                   </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-phone"
+                    className="mb-1.5 block text-xs font-medium text-[#F4F1EA]/75"
+                  >
+                    Phone Number <span className="text-[#F4F1EA]/45">(Optional)</span>
+                  </label>
+                  <input
+                    id="contact-phone"
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => {
+                      setPhone(e.target.value);
+                      setSentSuccess(false);
+                      setErrorMsg(null);
+                    }}
+                    placeholder="+91 98765 43210"
+                    className="w-full rounded-xl border border-[#F4F1EA]/15 bg-[#141B2D] px-3.5 py-2.5 text-base text-[#F4F1EA] placeholder:text-[#F4F1EA]/35 outline-none transition focus:border-[#FF5A4E] sm:text-sm"
+                  />
                 </div>
 
                 <div>
@@ -261,31 +330,62 @@ export default function ContactSection({ onNotify }: ContactSectionProps) {
                     value={message}
                     onChange={(e) => {
                       setMessage(e.target.value);
-                      setSubmitted(false);
+                      setSentSuccess(false);
+                      setErrorMsg(null);
                     }}
                     placeholder="Share role details, timeline, or project goals..."
                     className="w-full rounded-xl border border-[#F4F1EA]/15 bg-[#141B2D] px-3.5 py-2.5 text-base text-[#F4F1EA] placeholder:text-[#F4F1EA]/35 outline-none transition focus:border-[#FF5A4E] sm:text-sm"
                   />
                 </div>
 
+                {errorMsg && (
+                  <div
+                    role="alert"
+                    className="animate-fade-slide flex items-start gap-2 rounded-xl border border-[#FF5A4E]/45 bg-[#FF5A4E]/12 px-3.5 py-2.5 text-xs text-[#F4F1EA]"
+                  >
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5A4E]" />
+                    <span>{errorMsg}</span>
+                  </div>
+                )}
+
+                {sentSuccess && (
+                  <div
+                    role="status"
+                    className="animate-fade-slide flex items-start gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/12 px-3.5 py-2.5 text-xs text-[#F4F1EA]"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                    <span>
+                      Your message has been delivered! Nisha will reply shortly.
+                    </span>
+                  </div>
+                )}
+
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#FF5A4E] px-5 py-2.5 text-sm font-semibold text-[#F4F1EA] transition hover:bg-[#ff4234]"
+                    disabled={sending}
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#FF5A4E] px-5 py-2.5 text-sm font-semibold text-[#F4F1EA] transition hover:bg-[#ff4234] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-65"
                   >
-                    <Send className="h-4 w-4" />
-                    Prepare Message
+                    {sending ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        <Send className="h-4 w-4" />
+                        Send Message
+                      </>
+                    )}
                   </button>
 
-                  {submitted && (
-                    <a
-                      href={mailtoHref}
-                      className="animate-fade-slide inline-flex items-center gap-2 rounded-xl border border-[#F4F1EA]/25 bg-[#F4F1EA] px-4 py-2.5 text-sm font-semibold text-[#141B2D] transition hover:bg-[#FF5A4E] hover:text-[#F4F1EA]"
-                    >
-                      <Mail className="h-4 w-4" />
-                      Open in Email App
-                    </a>
-                  )}
+                  <a
+                    href={mailtoHref}
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#F4F1EA]/20 bg-[#141B2D] px-4 py-2.5 text-xs font-semibold text-[#F4F1EA]/85 transition hover:border-[#FF5A4E] hover:text-[#FF5A4E]"
+                  >
+                    <Mail className="h-4 w-4 text-[#FF5A4E]" />
+                    Or Open Email App
+                  </a>
                 </div>
               </form>
             </div>
